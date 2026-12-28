@@ -9,6 +9,7 @@ contract_version = "0.1.0"
 scope = "own-contract"
 form_source_level = 2
 provides = ["language", "chain"]
+commands = []
 requires = [{ "module" = "person", "required" = true }]
 host = ">= 0.4"
 rights = "owner-only"
