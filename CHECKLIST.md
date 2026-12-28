@@ -5,3 +5,4 @@
 - [ ] Card LA-3 (28.12.2026): the language picker and the language-and-zone page of `fs-settings` read this kind (forms of the settings program, components of the core line).
 - [ ] Card LA-4 (28.12.2026): the release workflow (kind module, no binary) is not added yet; add it with the first tag, pinned to the tool's accepted signer.
 - [ ] Card LA-5 (28.12.2026): text objects read the person's chain as a value (C12 agreed); the pure widening of one tag stays in the text objects.
+- [ ] Card LA-6 (28.12.2026): the header keys `format = "fsp/1"` and `role = "module"` of the new sheet reader are left out because the reader of the check in CI refuses them; add them with the reader switch (C10, `fs-format-fsp`).
