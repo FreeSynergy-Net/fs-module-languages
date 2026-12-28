@@ -1,0 +1,5 @@
+# Worte von commands.toml (Modul `languages`).
+languages.language = Sprache
+languages.language.tag = Sprachkennzeichen (zum Beispiel de, de-AT, en)
+languages.language.label = Dein eigener Name dafür
+languages.language.use = Verwendet für

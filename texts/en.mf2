@@ -1,0 +1,5 @@
+# Words of commands.toml (module `languages`).
+languages.language = Language
+languages.language.tag = Language tag (for example de, de-AT, en)
+languages.language.label = Your own name for it
+languages.language.use = Used for
