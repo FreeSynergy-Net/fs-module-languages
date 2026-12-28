@@ -1,0 +1,12 @@
+# Windows check of the repo (fs-tool-release caller, pinned); a data repo is checked for legal Windows names only.
+name: windows
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@07eef3e2883abc94a9e9ce7e892827115413bd14
