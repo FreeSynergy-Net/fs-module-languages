@@ -31,7 +31,7 @@ field = [
 kind = "language"
 ai_access = "no"
 object = "Language"
-ordered_in = "chain"
+# ordered_in = "chain"   # LA-1: the reader of the CI check refuses this key today; set it with the reader switch (blocks landing)
 names = "tag"
 label = "languages.language"
 sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
