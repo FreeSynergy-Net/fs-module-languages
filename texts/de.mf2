@@ -3,3 +3,7 @@ languages.language = Sprache
 languages.language.tag = Sprachkennzeichen (zum Beispiel de, de-AT, en)
 languages.language.label = Dein eigener Name dafür
 languages.language.use = Verwendet für
+languages.chain = Sprachenfolge
+languages.chain.name = Name der Folge
+languages.language.use.reading = Lesen
+languages.language.use.writing = Schreiben

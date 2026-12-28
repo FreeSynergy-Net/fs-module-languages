@@ -3,3 +3,7 @@ languages.language = Language
 languages.language.tag = Language tag (for example de, de-AT, en)
 languages.language.label = Your own name for it
 languages.language.use = Used for
+languages.chain = Chain of languages
+languages.chain.name = Name of the chain
+languages.language.use.reading = Reading
+languages.language.use.writing = Writing

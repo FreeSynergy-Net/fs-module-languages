@@ -3,27 +3,40 @@ role = "module"
 # Sheet of the Languages module (C8, 28.12.2026, AI-written, Claude Sonnet 5.5): the languages a person reads and writes, in the order of the chain.
 # Zero own Rust. The ORDER of the rows is the chain (own language first): the host keeps the position of a row and moves it, nothing writes a number here.
 # The interface language is NOT a row: it is the settings key `languages.interface` (card LA-2). The time zone is not a language (the clocks module owns it).
-# KNOWN GAPS (cards, not hidden): the field `tag` is a plain text with a native check until the sheet reader has a basic `language-tag` (card LA-1).
+# KNOWN GAPS (cards, not hidden): the keys `ordered_in` (the hand order under a chain) and the reference target `LanguageTag` need the sheet reader of the table-kind work (card LA-1).
 module = "languages"
 contract = "languages"
 contract_version = "0.1.0"
 scope = "own-contract"
 form_source_level = 2
-provides = ["language"]
+provides = ["language", "chain"]
 requires = [{ "module" = "person", "required" = true }]
 host = ">= 0.4"
 rights = "owner-only"
+
+# The chain of one person: the container of their languages (one per person). The rows of `language` stand in the order of the hand order under it.
+[[kinds]]
+kind = "chain"
+ai_access = "no"
+object = "LanguageChain"
+names = "name"
+label = "languages.chain"
+sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
+field = [
+  { name = "name", basic = "text", required = true, label = "languages.chain.name" },
+]
 
 # One row per language a person reads or writes. Which language a text is shown in follows the rows in their order, then the source language of the text.
 [[kinds]]
 kind = "language"
 ai_access = "no"
 object = "Language"
+ordered_in = "chain"
 names = "tag"
 label = "languages.language"
 sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
 field = [
-  { name = "tag", basic = "text", required = true, label = "languages.language.tag" },
+  { name = "tag", basic = "reference", target = "LanguageTag", required = true, label = "languages.language.tag" },
   { name = "label", basic = "text", label = "languages.language.label" },
   { name = "use", basic = "choice", choices = ["reading", "writing"], multiple = true, required = true, label = "languages.language.use" },
 ]
